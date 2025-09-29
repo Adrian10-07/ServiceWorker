@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lista de tareas - PWA MVC</title>
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#a8b5d1" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TaskFlow</h1>
+      <p class="subtitle">Organiza tu día con estilo</p>
+      <button id="installBtn" class="install-btn" hidden> Instalar app</button>
+    </header>
+
+    <main>
+      <section class="task-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="taskInput">Título de la tarea</label>
+            <input id="taskInput" type="text" placeholder="¿Qué necesitas hacer?" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="taskDate">Fecha límite</label>
+            <input id="taskDate" type="date" />
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="taskDescription">Descripción</label>
+            <textarea id="taskDescription" placeholder="Detalles adicionales..." rows="2"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="taskCategory">Categoría</label>
+            <input id="taskCategory" type="text" placeholder="Trabajo, Personal, etc." />
+          </div>
+          
+          <div class="form-group">
+            <label for="taskPriority">Prioridad</label>
+            <select id="taskPriority" class="priority-select">
+              <option value="baja"> Baja</option>
+              <option value="media"> Media</option>
+              <option value="alta"> Alta</option>
+            </select>
+          </div>
+        </div>
+        
+        <button id="addBtn" class="add-btn"> Agregar Tarea</button>
+      </section>
+
+      <section class="tasks-container">
+        <div class="tasks-header">
+          <h2>Mis Tareas</h2>
+          <div class="tasks-stats" id="tasksStats">0 tareas</div>
+        </div>
+        
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">Todas</button>
+          <button class="filter-tab" data-filter="pending">Pendientes</button>
+          <button class="filter-tab" data-filter="completed">Completadas</button>
+          <button class="filter-tab" data-filter="alta">Alta prioridad</button>
+        </div>
+        
+        <ul id="tasks"></ul>
+      </section>
+
+      <div class="status-bar">
+        <p id="status">Estado: <span id="onlineState">?</span></p>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/controllers/controller.js"></script>
+</body>
+</html>
